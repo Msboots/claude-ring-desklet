@@ -1,0 +1,14 @@
+{
+    "size": {
+        "type": "spinbutton", "default": 170, "min": 110, "max": 400, "step": 10,
+        "units": "px", "description": "Диаметр виджета"
+    },
+    "interval": {
+        "type": "spinbutton", "default": 5, "min": 2, "max": 60, "step": 1,
+        "units": "мин", "description": "Как часто запрашивать лимит"
+    },
+    "show-week": {
+        "type": "checkbox", "default": true,
+        "description": "Показывать недельный лимит внутренним кольцом"
+    }
+}

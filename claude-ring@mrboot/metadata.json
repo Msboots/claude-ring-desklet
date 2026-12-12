@@ -1,0 +1,9 @@
+{
+    "uuid": "claude-ring@mrboot",
+    "name": "Claude: остаток лимита",
+    "description": "Кольцо с остатком лимита Claude и временем до сброса",
+    "icon": "utilities-system-monitor",
+    "version": "1.0",
+    "max-instances": "3",
+    "prevent-decorations": true
+}
