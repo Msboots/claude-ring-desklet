@@ -10,5 +10,14 @@
     "show-week": {
         "type": "checkbox", "default": true,
         "description": "Показывать недельный лимит внутренним кольцом"
+    },
+    "show-skull": {
+        "type": "checkbox", "default": true,
+        "description": "Показывать череп на фоне"
+    },
+    "skull-opacity": {
+        "type": "scale", "default": 22, "min": 5, "max": 100, "step": 1,
+        "dependency": "show-skull",
+        "description": "Насыщенность черепа, % (меньше значит прозрачнее)"
     }
 }

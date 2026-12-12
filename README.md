@@ -2,7 +2,7 @@
 
 [Русский](#русский) · [English](#english) · [Українська](#українська)
 
-<img src="screenshot.png" width="220" alt="Кольцо: осталось 95%, до сброса 4ч 47м">
+<img src="screenshot.png" width="220" alt="Кольцо: осталось 93%, до сброса 4ч 37м, на фоне полупрозрачный череп">
 
 ## Русский
 
@@ -20,7 +20,7 @@
 - Значок над процентами обновляет данные.
 - Клик по виджету открывает приложение Claude, если оно установлено.
 - При наведении видны оба лимита и точное время сброса.
-- Правый клик, «Настроить»: размер, частота обновления, недельное кольцо.
+- Правый клик, «Настроить»: размер, частота обновления, недельное кольцо, череп на фоне и его прозрачность.
 
 ### Требования
 
@@ -69,7 +69,7 @@ A round desktop desklet for Cinnamon (Linux Mint). It shows how much of your Cla
 - The icon above the percentage refreshes the data.
 - Clicking the widget opens the Claude app, if it is installed.
 - Hovering shows both limits and their exact reset times.
-- Right-click and choose "Configure..." to change the size, refresh interval and weekly ring.
+- Right-click and choose "Configure..." to change the size, refresh interval, weekly ring, and the background skull and its transparency.
 
 ### Requirements
 
@@ -118,7 +118,7 @@ License: [MIT](LICENSE).
 - Значок над відсотками оновлює дані.
 - Клік по віджету відкриває застосунок Claude, якщо його встановлено.
 - При наведенні видно обидва ліміти й точний час скидання.
-- Правий клік, «Налаштувати»: розмір, частота оновлення, тижневе кільце.
+- Правий клік, «Налаштувати»: розмір, частота оновлення, тижневе кільце, череп на тлі та його прозорість.
 
 ### Вимоги
 

@@ -6,6 +6,7 @@ const { St, GLib, Gio, Clutter, Cinnamon } = imports.gi;
 const Cairo = imports.cairo;
 const Mainloop = imports.mainloop;
 const Usage = require("./usage");
+const Skull = require("./skull");
 
 const CLAUDE_APP = "com.anthropic.Claude.desktop";
 
@@ -33,6 +34,8 @@ class ClaudeRing extends Desklet.Desklet {
         this.settings.bind("size", "size", () => this._layout());
         this.settings.bind("interval", "interval", null);
         this.settings.bind("show-week", "showWeek", () => this._render());
+        this.settings.bind("show-skull", "showSkull", () => this._render());
+        this.settings.bind("skull-opacity", "skullOpacity", () => this._render());
 
         this.root = new St.Widget({ layout_manager: new Clutter.BinLayout() });
         this.area = new St.DrawingArea({ x_expand: true, y_expand: true });
@@ -69,15 +72,15 @@ class ClaudeRing extends Desklet.Desklet {
         this.root.set_style(`width: ${s}px; height: ${s}px;`);
         this.area.set_style(`width: ${s}px; height: ${s}px;`);
         this.percent.set_style(`font-size: ${Math.round(s * 0.2)}px; font-weight: bold; color: #ffffff;`);
-        this.caption.set_style(`font-size: ${Math.round(s * 0.07)}px; color: rgba(255,255,255,0.65);`);
-        this.countdown.set_style(`font-size: ${Math.round(s * 0.1)}px; font-weight: bold; color: rgba(255,255,255,0.92);`);
+        this.caption.set_style(`font-size: ${Math.round(s * 0.07)}px; color: rgba(255,255,255,0.88);`);
+        this.countdown.set_style(`font-size: ${Math.round(s * 0.1)}px; font-weight: bold; color: #ffffff;`);
         this._styleIcon();
         this._render();
     }
 
     _styleIcon() {
         let s = this.size;
-        this.icon.set_style(`icon-size: ${Math.round(s * 0.095)}px; color: rgba(255,255,255,${this.button.hover ? 1 : 0.6});`);
+        this.icon.set_style(`icon-size: ${Math.round(s * 0.095)}px; color: rgba(255,255,255,${this.button.hover ? 1 : 0.8});`);
         this.button.set_style(`padding: ${Math.round(s * 0.025)}px;`);
     }
 
@@ -202,6 +205,8 @@ class ClaudeRing extends Desklet.Desklet {
         cr.setSourceRGBA(0.09, 0.10, 0.12, 0.78);
         cr.arc(0, 0, 0.495, 0, Math.PI * 2);
         cr.fill();
+
+        if (this.showSkull) Skull.drawSkull(cr, this.skullOpacity / 100);
 
         this._ring(cr, 0.44, 0.06, this.data && this.data.session);
         if (this.showWeek) this._ring(cr, 0.375, 0.022, this.data && this.data.week);

@@ -3,7 +3,7 @@
     "name": "Claude: остаток лимита",
     "description": "Кольцо с остатком лимита Claude и временем до сброса",
     "icon": "utilities-system-monitor",
-    "version": "1.0",
+    "version": "1.1",
     "max-instances": "3",
     "prevent-decorations": true
 }
