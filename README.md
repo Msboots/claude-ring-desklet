@@ -1,29 +1,33 @@
 # Claude Ring
 
-Круглый десклет для рабочего стола Cinnamon (Linux Mint). Показывает, сколько осталось от лимита подписки Claude и через сколько он сбросится.
+[Русский](#русский) · [English](#english) · [Українська](#українська)
 
 <img src="screenshot.png" width="220" alt="Кольцо: осталось 95%, до сброса 4ч 47м">
 
-## Что показывает
+## Русский
+
+Круглый десклет для рабочего стола Cinnamon (Linux Mint). Показывает, сколько осталось от лимита подписки Claude и через сколько он сбросится.
+
+### Что показывает
 
 - **В центре:** остаток 5-часового лимита в процентах и время до сброса.
 - **Внешнее кольцо:** 5-часовой лимит. **Тонкое внутреннее:** недельный.
 - **Цвет:** зелёный, меньше 50% жёлтый, меньше 20% красный. Серый: данные получить не удалось.
 - Если недельный лимит исчерпан, в центре показывается он.
 
-## Управление
+### Управление
 
 - Значок над процентами обновляет данные.
 - Клик по виджету открывает приложение Claude, если оно установлено.
 - При наведении видны оба лимита и точное время сброса.
 - Правый клик, «Настроить»: размер, частота обновления, недельное кольцо.
 
-## Требования
+### Требования
 
 - Cinnamon (проверено на 6.6.9, Linux Mint 22.3).
 - [Claude Code](https://claude.com/claude-code) с выполненным входом по подписке (проверено на 2.1.336).
 
-## Установка
+### Установка
 
 Скачайте `claude-ring.zip` со страницы [релизов](../../releases/latest) и распакуйте:
 
@@ -33,13 +37,13 @@ unzip claude-ring.zip -d ~/.local/share/cinnamon/desklets/
 
 Затем правый клик по рабочему столу, «Добавить десклеты», и включите «Claude: остаток лимита».
 
-## Откуда данные
+### Откуда данные
 
 Раз в 5 минут десклет выполняет `claude -p "/usage"`. Токены на это не тратятся, ключ доступа десклет не читает. Anthropic сообщает лимит только в процентах, поэтому числа токенов здесь нет. Если формат вывода команды изменится, виджет покажет «нет данных».
 
 Если «нет данных» держится долго, запустите `claude` в терминале и войдите заново.
 
-## Тесты
+### Тесты
 
 ```bash
 cjs tests/usage.test.js claude-ring@mrboot
@@ -48,3 +52,101 @@ cjs tests/usage.test.js claude-ring@mrboot
 Неофициальный проект, с компанией Anthropic не связан.
 
 Лицензия: [MIT](LICENSE).
+
+## English
+
+A round desktop desklet for Cinnamon (Linux Mint). It shows how much of your Claude subscription limit is left and how long until it resets. The widget's own text is in Russian.
+
+### What it shows
+
+- **Center:** percentage left of the 5-hour limit and the time until it resets.
+- **Outer ring:** the 5-hour limit. **Thin inner ring:** the weekly limit.
+- **Color:** green, yellow below 50%, red below 20%. Gray means the data could not be fetched.
+- If the weekly limit is used up, the center shows that limit instead.
+
+### Controls
+
+- The icon above the percentage refreshes the data.
+- Clicking the widget opens the Claude app, if it is installed.
+- Hovering shows both limits and their exact reset times.
+- Right-click and choose "Configure..." to change the size, refresh interval and weekly ring.
+
+### Requirements
+
+- Cinnamon (tested on 6.6.9, Linux Mint 22.3).
+- [Claude Code](https://claude.com/claude-code), signed in with a subscription (tested on 2.1.336).
+
+### Installation
+
+Download `claude-ring.zip` from the [releases page](../../releases/latest) and unpack it:
+
+```bash
+unzip claude-ring.zip -d ~/.local/share/cinnamon/desklets/
+```
+
+Then right-click the desktop, choose "Add Desklets" and enable "Claude: остаток лимита".
+
+### Where the data comes from
+
+Every 5 minutes the desklet runs `claude -p "/usage"`. This uses no tokens, and the desklet does not read your access key. Anthropic reports the limit only as a percentage, so there is no token count. If the command's output format changes, the widget shows "нет данных" (no data).
+
+If "нет данных" stays for a long time, run `claude` in a terminal and sign in again.
+
+### Tests
+
+```bash
+cjs tests/usage.test.js claude-ring@mrboot
+```
+
+This is an unofficial project, not affiliated with Anthropic.
+
+License: [MIT](LICENSE).
+
+## Українська
+
+Круглий десклет для робочого столу Cinnamon (Linux Mint). Показує, скільки залишилося від ліміту підписки Claude і через скільки він скинеться. Написи в самому віджеті російською.
+
+### Що показує
+
+- **У центрі:** залишок 5-годинного ліміту у відсотках і час до скидання.
+- **Зовнішнє кільце:** 5-годинний ліміт. **Тонке внутрішнє:** тижневий.
+- **Колір:** зелений, менше 50% жовтий, менше 20% червоний. Сірий: дані отримати не вдалося.
+- Якщо тижневий ліміт вичерпано, у центрі показується він.
+
+### Керування
+
+- Значок над відсотками оновлює дані.
+- Клік по віджету відкриває застосунок Claude, якщо його встановлено.
+- При наведенні видно обидва ліміти й точний час скидання.
+- Правий клік, «Налаштувати»: розмір, частота оновлення, тижневе кільце.
+
+### Вимоги
+
+- Cinnamon (перевірено на 6.6.9, Linux Mint 22.3).
+- [Claude Code](https://claude.com/claude-code) з виконаним входом за підпискою (перевірено на 2.1.336).
+
+### Встановлення
+
+Завантажте `claude-ring.zip` зі сторінки [релізів](../../releases/latest) і розпакуйте:
+
+```bash
+unzip claude-ring.zip -d ~/.local/share/cinnamon/desklets/
+```
+
+Потім клацніть правою кнопкою по робочому столу, виберіть «Додати десклети» та увімкніть «Claude: остаток лимита».
+
+### Звідки дані
+
+Раз на 5 хвилин десклет виконує `claude -p "/usage"`. Токени на це не витрачаються, ключ доступу десклет не читає. Anthropic повідомляє ліміт лише у відсотках, тому кількості токенів тут немає. Якщо формат виводу команди зміниться, віджет покаже «нет данных» (немає даних).
+
+Якщо «нет данных» тримається довго, запустіть `claude` у терміналі та увійдіть знову.
+
+### Тести
+
+```bash
+cjs tests/usage.test.js claude-ring@mrboot
+```
+
+Неофіційний проєкт, з компанією Anthropic не пов'язаний.
+
+Ліцензія: [MIT](LICENSE).
