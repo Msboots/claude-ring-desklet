@@ -56,3 +56,31 @@ function formatLeft(ms) {
     if (hours > 0) return hours + "ч " + (minutes % 60) + "м";
     return minutes + "м";
 }
+
+const MIN_USED = 10;      // при меньшем расходе округление процента слишком портит оценку
+const MAX_SAMPLES = 10;
+
+// Запоминает оценку полного лимита для окна: { "<время сброса>": лимит }
+function addSample(samples, session, usedTokens) {
+    let result = Object.assign({}, samples);
+    let used = 100 - session.left;
+    if (used < MIN_USED || !session.reset || !(usedTokens > 0)) return result;
+    // время сброса в выводе CLI гуляет на минуту
+    result[String(Math.round(session.reset / 600000) * 600000)] = Math.round(usedTokens * 100 / used);
+    let keys = Object.keys(result).sort((a, b) => a - b);
+    while (keys.length > MAX_SAMPLES) delete result[keys.shift()];
+    return result;
+}
+
+// Медиана устойчива к окнам, где часть лимита ушла на другом устройстве
+function estimateLimit(samples) {
+    let values = Object.values(samples).filter(v => v > 0).sort((a, b) => a - b);
+    if (values.length === 0) return null;
+    let middle = Math.floor(values.length / 2);
+    return values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2;
+}
+
+function formatTokens(n) {
+    if (n >= 999500) return (n / 1e6).toFixed(1).replace(".", ",") + " млн";
+    return Math.round(n / 1000) + " тыс";
+}

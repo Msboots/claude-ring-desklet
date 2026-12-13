@@ -11,6 +11,10 @@
         "type": "checkbox", "default": true,
         "description": "Показывать недельный лимит внутренним кольцом"
     },
+    "show-tokens": {
+        "type": "checkbox", "default": true,
+        "description": "Показывать примерный остаток токенов"
+    },
     "show-skull": {
         "type": "checkbox", "default": true,
         "description": "Показывать череп на фоне"
